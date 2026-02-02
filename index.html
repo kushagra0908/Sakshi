@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>This Page Is Just for You</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fce4ec, #e3f2fd);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Floating background dots */
+    .dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 28px;
+      width: 90%;
+      max-width: 390px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      animation: fadeIn 1.2s ease;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #f48fb1, #ce93d8);
+      border: none;
+      color: white;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.05rem;
+      color: #444;
+      animation: fadeIn 1s ease;
+    }
+
+    .hidden-message img {
+      width: 100%;
+      border-radius: 16px;
+      margin-top: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating dots -->
+  <script>
+    for (let i = 0; i < 18; i++) {
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.animationDuration = (6 + Math.random() * 6) + "s";
+      dot.style.animationDelay = Math.random() * 5 + "s";
+      dot.style.width = dot.style.height = (6 + Math.random() * 10) + "px";
+      document.body.appendChild(dot);
+    }
+  </script>
+
+  <!-- Main card -->
+  <div class="card">
+    <h1>Happy Happy Happyyyy Sakshiiii🌚❤️</h1>
+    <p>
+      I know things feel heavy lately.<br/>
+      You can always let it out with me, though.
+    </p>
+
+    <button onclick="showMessage()">Tap if you need a reminder 💛</button>
+
+    <div class="hidden-message" id="message">
+      You are loved. You are enough.<br/>
+      And this feeling will pass 🤍<br/>
+      Totally in love with this picture, stay like this always 😂
+
+      <img src="sakshi.jpg" alt="Sakshi smiling">
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
